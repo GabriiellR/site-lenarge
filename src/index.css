@@ -1,0 +1,14 @@
+@import "tailwindcss";
+html {
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #ce2026;
+    border-radius: 10px;
+  } 

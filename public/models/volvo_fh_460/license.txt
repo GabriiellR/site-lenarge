@@ -1,0 +1,11 @@
+Model Information:
+* title:	Volvo FH 460 - RICK MODDING
+* source:	https://sketchfab.com/3d-models/volvo-fh-460-rick-modding-dcd13ab86e1e469d9daa83d4cbca669e
+* author:	Rick_modding (https://sketchfab.com/Rick_modding_)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Volvo FH 460 - RICK MODDING" (https://sketchfab.com/3d-models/volvo-fh-460-rick-modding-dcd13ab86e1e469d9daa83d4cbca669e) by Rick_modding (https://sketchfab.com/Rick_modding_) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
