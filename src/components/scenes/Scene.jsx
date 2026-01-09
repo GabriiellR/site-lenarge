@@ -1,33 +1,25 @@
 import { Canvas } from "@react-three/fiber"
-import { OrbitControls, PerspectiveCamera, Environment } from "@react-three/drei"
+import { OrbitControls, PerspectiveCamera, Environment, ScrollControls } from "@react-three/drei"
 import { useRef, useState } from "react"
-import CabinScene from "./CabinScene"
-import CameraAnimation from "./CameraAnimation"
-import CameraIdle from "./CameraIdle"
+import CabinScene from "./Modelo"
+import CameraAnimation from "./EntradaCaminhaoAnimacao"
+import ScrollAnimacao from "./ScrollAnimacao"
+import ScrollCamera from './ScrollCamera'
 
 export default function Scene() {
   const cameraRef = useRef()
   const [animationFinished, setAnimationFinished] = useState(false)
   const [modelLoaded, setModelLoaded] = useState(false)
-
+  const [scrollProgress, setScrollProgress] = useState(0)
 
 
   return (
-    <Canvas shadows  gl={{ toneMappingExposure: 0.1 }}>
+    <Canvas shadows gl={{ toneMappingExposure: 0.1 }}>
 
       <Environment
-        files="/hdri/citrus_orchard_road_puresky_1k.hdr"
+        files="/hdri/qwantani_moonrise_puresky_1k.hdr"
         background
-        rotation={[0, Math.PI / 1, 4]}
-        intensity={1}
       />
-
-
-<mesh rotation-x={-Math.PI / 2} position={[0, -0.01, 0]} receiveShadow>
-  <planeGeometry args={[100, 100]} />
-  <shadowMaterial opacity={0.25} />
-</mesh>
-
 
       {/* Modelo */}
       <CabinScene onLoaded={() => setModelLoaded(true)} />
@@ -36,16 +28,16 @@ export default function Scene() {
       <PerspectiveCamera
         ref={cameraRef}
         makeDefault
-        fov={60}
-        position={[1, 2, -7]}
-        onUpdate={(cam) => cam.lookAt(0, 0, 0)}
+        fov={60} // Distância da câmera em relação ao modelo
+        position={[1, 2, -7]} // Posição no espaço da camera
+        onUpdate={(cam) => cam.lookAt(0, 0, 0)} // Diz para onde a câmera deve olhar
       />
 
       {/* Iluminação externa*/}
-      {/* <ambientLight intensity={1} />  */}
+      {/* <ambientLight intensity={-4} />  */}
 
       {/* Iluminação no ponto definido em position*/}
-      <directionalLight position={[5, 5, 5]} intensity={20} />
+      <directionalLight position={[-10, 5, 5]} intensity={25} />
 
 
       {/* Animação de entrada da câmera */}
@@ -56,24 +48,13 @@ export default function Scene() {
       />
 
       {/* Controles só depois da animação */}
-      {animationFinished && (<>
 
-        <CameraIdle enabled={animationFinished}>
-          <PerspectiveCamera
-            ref={cameraRef}
-            makeDefault
-            fov={60}
-            position={[0.3, 0.62, 2.06]}
-          />
-        </CameraIdle>
-      </>
 
-        // <OrbitControls
-        //   enablePan={false}
-        //   minDistance={1.5}
-        //   maxDistance={8}
-        // //   target={[-0.3, 0.3, 0]} // foco na cabine
-        // />
+      {animationFinished && (
+        <ScrollControls pages={3} damping={0.25}>
+          <ScrollAnimacao onUpdate={setScrollProgress} />
+          <ScrollCamera progress={scrollProgress} />
+        </ScrollControls>
       )}
     </Canvas>
   )

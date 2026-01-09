@@ -1,4 +1,4 @@
-import CabinScene from "../scenes/CabinScene";
+import CabinScene from "../scenes/Modelo";
 import Scene from "../scenes/Scene";
 
 const Inicio = (()=> {
