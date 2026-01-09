@@ -1,5 +1,5 @@
 import { Canvas } from "@react-three/fiber"
-import { OrbitControls, PerspectiveCamera } from "@react-three/drei"
+import { OrbitControls, PerspectiveCamera, Environment } from "@react-three/drei"
 import { useRef, useState } from "react"
 import CabinScene from "./CabinScene"
 import CameraAnimation from "./CameraAnimation"
@@ -10,10 +10,25 @@ export default function Scene() {
   const [animationFinished, setAnimationFinished] = useState(false)
   const [modelLoaded, setModelLoaded] = useState(false)
 
-  
+
 
   return (
-    <Canvas>
+    <Canvas shadows  gl={{ toneMappingExposure: 0.1 }}>
+
+      <Environment
+        files="/hdri/citrus_orchard_road_puresky_1k.hdr"
+        background
+        rotation={[0, Math.PI / 1, 4]}
+        intensity={1}
+      />
+
+
+<mesh rotation-x={-Math.PI / 2} position={[0, -0.01, 0]} receiveShadow>
+  <planeGeometry args={[100, 100]} />
+  <shadowMaterial opacity={0.25} />
+</mesh>
+
+
       {/* Modelo */}
       <CabinScene onLoaded={() => setModelLoaded(true)} />
 
@@ -22,13 +37,15 @@ export default function Scene() {
         ref={cameraRef}
         makeDefault
         fov={60}
-        position={[1, 2, -7]}  
+        position={[1, 2, -7]}
         onUpdate={(cam) => cam.lookAt(0, 0, 0)}
       />
 
-      {/* Iluminação */}
-      <ambientLight intensity={1} />
-      <directionalLight position={[5, 5, 5]} intensity={1} />
+      {/* Iluminação externa*/}
+      {/* <ambientLight intensity={1} />  */}
+
+      {/* Iluminação no ponto definido em position*/}
+      <directionalLight position={[5, 5, 5]} intensity={20} />
 
 
       {/* Animação de entrada da câmera */}
@@ -39,18 +56,17 @@ export default function Scene() {
       />
 
       {/* Controles só depois da animação */}
-      {animationFinished && (
+      {animationFinished && (<>
 
-
-
-<CameraIdle enabled={animationFinished}>
-  <PerspectiveCamera
-    ref={cameraRef}
-    makeDefault
-    fov={60}
-    position={[0.3, 0.62, 2.06]}
-  />
-</CameraIdle>
+        <CameraIdle enabled={animationFinished}>
+          <PerspectiveCamera
+            ref={cameraRef}
+            makeDefault
+            fov={60}
+            position={[0.3, 0.62, 2.06]}
+          />
+        </CameraIdle>
+      </>
 
         // <OrbitControls
         //   enablePan={false}

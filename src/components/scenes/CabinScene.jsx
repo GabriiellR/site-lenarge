@@ -14,5 +14,6 @@ export default function CabinScene({ onLoaded }) {
     onLoaded?.()
   }, [scene, onLoaded])
 
-  return <primitive object={scene} />
+  
+  return <primitive object={scene} position={[0, -1, 0]}/>
 }

@@ -20,9 +20,9 @@ export default function CameraIdle({ enabled, children }) {
     const g = rig.current
 
     // 🔹 Configurações de idle (ajuste fino aqui)
-    const sway = Math.sin(t * 0.6) * 0.03     // esquerda ↔ direita
-    const tilt = Math.sin(t * 0.4) * 0.015    // cima ↕ baixo
-    const float = Math.sin(t * 0.7) * 0.08    // flutuação
+    const sway = Math.sin(t * 0.6) * 0.005     // esquerda ↔ direita
+    const tilt = Math.sin(t * 0.4) * 0.004    // cima ↕ baixo
+    const float = Math.sin(t * 0.7) * 0.04    // flutuação
 
     // 🔹 Aplicação
     g.rotation.y = base.current.rotation.y + sway

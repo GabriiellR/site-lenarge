@@ -4,7 +4,7 @@ import Scene from "../scenes/Scene";
 const Inicio = (()=> {
 
     return (<>
-    <div className="h-screen ">
+    <div className="h-screen">
         <Scene/>
     </div>
     </>)
