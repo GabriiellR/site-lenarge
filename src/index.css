@@ -3,6 +3,16 @@ html {
     scroll-behavior: smooth;
 }
 
+
+
+.video-inicio{
+  width: 100% !important;
+  z-index: -999;
+  object-fit: cover;
+  
+  
+}
+
 ::-webkit-scrollbar {
     width: 5px;
     height: 3px;
@@ -12,3 +22,5 @@ html {
     background: #ce2026;
     border-radius: 10px;
   } 
+
+

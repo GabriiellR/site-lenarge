@@ -1,19 +1,30 @@
-import { useGLTF } from "@react-three/drei"
-import { useEffect } from "react"
-import * as THREE from "three"
+import { useGLTF } from "@react-three/drei";
+import { useEffect, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import * as THREE from "three";
 
-export default function Modelo3D({ onLoaded }) {
-  const { scene } = useGLTF("/models/volvo_fh_460/scene.gltf")
+export default function Modelo3D({ onLoaded, motionProgress }) {
+  const { scene } = useGLTF("/models/volvo_fh_460/scene.gltf");
+  const modelRef = useRef();
 
   useEffect(() => {
-    const box = new THREE.Box3().setFromObject(scene)
-    const center = box.getCenter(new THREE.Vector3())
-    scene.position.sub(center)
-    // scene.position.z += 3.6
+    const box = new THREE.Box3().setFromObject(scene);
+    const center = box.getCenter(new THREE.Vector3());
+    scene.position.sub(center);
+    onLoaded?.();
+  }, [scene, onLoaded]);
 
-    onLoaded?.()
-  }, [scene, onLoaded])
+  useFrame(() => {
+    if (!modelRef.current) return;
 
-  
-  return <primitive object={scene} />
+    const progress = motionProgress.get();
+
+    modelRef.current.rotation.y = progress * Math.PI * 2;
+    modelRef.current.position.y = -progress * 1.2;
+
+    const scale = 1 + progress * 0.25;
+    modelRef.current.scale.setScalar(scale);
+  });
+
+  return <primitive ref={modelRef} object={scene} />;
 }
